@@ -7,7 +7,7 @@ This project is a multi-page static HTML, CSS and JavaScript site. `index.html` 
 Install Node.js **20.19+** or **22.12+**, then open a terminal in the folder containing `index.html`, `style.css`, `script.js`, and `assets`. The download may be inside a same-named wrapper folder; if your terminal is in that outer folder, enter the project folder first:
 
 ```powershell
-Set-Location .\IIMB_ENDTERMPROJECT-main
+Set-Location .\
 ```
 
 Install the local development dependency and start the site:
