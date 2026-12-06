@@ -1,0 +1,16 @@
+Anatomical artwork attribution
+
+Front: "Muscular system.svg" by Termininja
+https://commons.wikimedia.org/wiki/File:Muscular_system.svg
+The source page credits Pectoralis major.png and Tibial anterior.png.
+
+Back: "Muscular system-back.svg" by Termininja
+https://commons.wikimedia.org/wiki/File:Muscular_system-back.svg
+The source page credits Gastrocnemius.png and Latissimus dorsi.png.
+
+Both SVGs are licensed under Creative Commons Attribution-ShareAlike 3.0:
+https://creativecommons.org/licenses/by-sa/3.0/
+
+The SVG artwork is included locally and remains unmodified. Crown Gym adds
+separate muscle-selection overlays; those overlay shapes are licensed under
+CC BY-SA 3.0 as adaptations aligned to the artwork. No endorsement is implied.
