@@ -6,10 +6,8 @@ const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 const pages = [
     "index.html",
     "about.html",
-    "machines.html",
-    "programs.html",
-    "testimonials.html",
-    "contact.html"
+    "what-we-do.html",
+    "start-with-us.html"
 ];
 
 export default defineConfig({
