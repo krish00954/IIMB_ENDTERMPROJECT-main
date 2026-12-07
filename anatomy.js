@@ -1,5 +1,8 @@
-import frontAnatomyArtwork from "./assets/images/anatomy/muscular-system-front.svg";
-import backAnatomyArtwork from "./assets/images/anatomy/muscular-system-back.svg";
+// Resolve the artwork URLs with the browser-native URL API instead of bundler-only SVG imports.
+// The path is relative to this file, so it works on the Vite dev server, in a Vite build,
+// and on GitHub Pages (including repository subpaths such as /repo-name/).
+const frontAnatomyArtwork = new URL("./assets/images/anatomy/muscular-system-front.svg", import.meta.url).href;
+const backAnatomyArtwork = new URL("./assets/images/anatomy/muscular-system-back.svg", import.meta.url).href;
 
 const mirrorTransform = "translate(320 0) scale(-1 1)";
 
