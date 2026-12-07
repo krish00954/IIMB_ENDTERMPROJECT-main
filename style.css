@@ -3204,3 +3204,17 @@ p {
 .crown-price-card .crown-price { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; line-height: 1.1; margin: .5rem 0; }
 .crown-price-saving { font-weight: 700; }
 .crown-price-featured { border: 2px solid #f5d547; }
+
+/* Readable accent labels and theme-aware testimonial details. */
+.badge-tag, .contact-label { font-size: 13px; }
+.card-number, .about-statement-index { font-size: 14px; }
+.equipment-eyebrow, .equipment-category, .shift-index, .story-disclaimer { font-size: 12px; }
+.part-jump a { font-size: 14px; }
+.polaroid-quote-card .member-quote,
+.polaroid-quote-card .member-quote strong,
+.polaroid-quote-card .member-name,
+.polaroid-quote-card .scrap-tape,
+.slider-controls .slide-counter { color: var(--text); }
+.polaroid-quote-card .accent-badge { color: var(--accent); }
+.polaroid-quote-card .badge-tag::before { background: currentColor; }
+.polaroid-quote-card { border-color: var(--line); }
