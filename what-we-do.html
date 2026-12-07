@@ -203,7 +203,7 @@
             </section>
         </div>
 
-        <section class="content-section anatomy-section" aria-labelledby="anatomy-heading">
+        <section id="exercise-planner" class="content-section anatomy-section" aria-labelledby="anatomy-heading">
             <div class="container">
                 <span class="badge-tag accent-badge">EXPLORE MOVEMENT</span>
                 <h2 class="section-heading" id="anatomy-heading">THE HUMAN BODY INTERFACE</h2>
@@ -252,12 +252,14 @@
                             <p id="muscle-exercises">Examples will appear here.</p>
                             <h4>COMMON EQUIPMENT EXAMPLES</h4>
                             <p id="muscle-equipment">Equipment examples are illustrative only; availability at Crown Gym is unconfirmed.</p>
+                            <div class="crown-routine"><h4>YOUR FREE EXERCISE ROUTINE</h4><p>Choose a muscle above, then generate a general practice routine.</p><label for="routine-level">Experience level</label><select id="routine-level"><option value="beginner">Beginner</option><option value="regular">Regular exerciser</option></select><button type="button" id="routine-generate" class="btn-cta btn-yellow" disabled>GENERATE ROUTINE</button><div id="routine-output" role="status"></div></div>
                         </aside>
                     </div>
                 </div>
             </div>
         </section>
 
+        <section class="content-section crown-equipment" id="equipment-gallery" aria-labelledby="equipment-gallery-title"><div class="container"><span class="badge-tag accent-badge">THE EQUIPMENT COLLECTION</span><h2 class="section-heading" id="equipment-gallery-title">ENGINEERED FOR <span class="text-highlight">PERFORMANCE.</span></h2><p id="equipment-empty">The individual equipment inventory and photographs are awaiting confirmation.</p><div class="crown-equipment-filters" id="equipment-filters" aria-label="Filter equipment"></div><div class="crown-equipment-grid" id="equipment-grid"></div></div></section>
         <section class="machine-story-cta">
             <div class="container">
                 <span class="badge-tag accent-badge">READY WHEN YOU ARE</span>
@@ -451,8 +453,10 @@
 
 
     </main>
+    <a class="crown-planner-float" href="#exercise-planner"><span>SCROLL DOWN TO OUR<br>MUSCLE/EXERCISE PLAN GENERATOR</span><span class="crown-float-arrow" aria-hidden="true">↓</span></a>
 
     <script type="module" src="./script.js"></script>
+    <script type="module" src="./crown-interactions.js"></script>
     <script type="module" src="./anatomy.js"></script>
 </body>
 </html>

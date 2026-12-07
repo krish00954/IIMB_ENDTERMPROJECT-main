@@ -315,6 +315,24 @@ function initAnatomyAtlas() {
     let activeLayer = "superficial";
     let selectedId = "";
     let muscles = [];
+    const routineButton = document.getElementById("routine-generate");
+    const routineOutput = document.getElementById("routine-output");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function animate(element, frames, duration = 300) {
+        if (!element || reduced.matches || !element.animate) return;
+        element.getAnimations().forEach(a => a.cancel());
+        element.animate(frames, {duration, easing:"ease-out"});
+    }
+    routineButton?.addEventListener("click", () => {
+        const muscle = muscles.find(item => item.id === selectedId);
+        if (!muscle || !routineOutput) return;
+        const regular = document.getElementById("routine-level").value === "regular";
+        const lines = ["Warm up: 5–10 minutes of easy movement.", "Choose one suitable movement from: " + muscle.exercises, (regular ? "2–3" : "1–2") + " sets of 8–12 comfortable repetitions (or 15–20 seconds for holds), resting 60–90 seconds between sets.", "Cool down gently. Stop if you feel pain, dizziness or unusual breathlessness. Ask a trainer about technique and suitability."];
+        const heading = document.createElement("h5"); heading.textContent = muscle.name + " · sample routine";
+        const list = document.createElement("ol"); lines.forEach(line => {const li = document.createElement("li"); li.textContent = line; list.append(li);});
+        routineOutput.replaceChildren(heading, list);
+        animate(routineOutput,[{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}]);
+    });
 
     function svgElement(name, attributes) {
         const element = document.createElementNS(svgNamespace, name);
@@ -333,6 +351,8 @@ function initAnatomyAtlas() {
 
     function clearSelection() {
         selectedId = "";
+        if (routineButton) routineButton.disabled = true;
+        routineOutput?.replaceChildren();
         activeLabel.textContent = "CHOOSE A MUSCLE GROUP";
         title.textContent = "Select a muscle group";
         description.textContent = "Choose a highlighted area or named muscle to view general movement notes.";
@@ -344,6 +364,9 @@ function initAnatomyAtlas() {
         const muscle = muscles.find(function (item) { return item.id === id; });
         if (!muscle) return;
         selectedId = muscle.id;
+        if (routineButton) routineButton.disabled = false;
+        routineOutput?.replaceChildren();
+        animate(title.parentElement,[{opacity:.55,transform:"translateY(5px)"},{opacity:1,transform:"none"}]);
         activeLabel.textContent = muscle.name.toUpperCase();
         title.textContent = muscle.name;
         description.textContent = muscle.description;
@@ -353,6 +376,7 @@ function initAnatomyAtlas() {
             const selected = item.dataset.muscle === selectedId;
             item.classList.toggle("is-selected", selected);
             item.setAttribute("aria-pressed", String(selected));
+            if (selected && item.classList.contains("muscle-region")) animate(item,[{opacity:.5},{opacity:1}],240);
         });
     }
 
@@ -399,6 +423,7 @@ function initAnatomyAtlas() {
         });
 
         clearSelection();
+        animate(document.querySelector(".anatomy-figure-stage"),[{opacity:.25,transform:"translateY(4px) scale(.985)"},{opacity:1,transform:"none"}],320);
     }
 
     function findMuscle(target) {

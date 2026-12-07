@@ -3126,3 +3126,50 @@ p {
     .crown-loader__ponytail { animation: none; }
     .crown-loader__bar-fill { width: 100%; opacity: .6; animation: none; }
 }
+
+/* Crown interactive editorial additions */
+.hero-section .crown-hero-copy{width:min(100%,780px);max-width:100%;}
+.hero-section .row{min-height: min(550px,65svh);}
+.crown-clock-section .day-clock-panel{margin:0 auto;}
+.crown-ticker{position:relative;display:flex;align-items:center;background:var(--surface);border-block:1px solid var(--line);overflow:hidden;padding:18px 0;}
+.crown-ticker-window{overflow:hidden;flex:1;min-width:0;}
+.crown-ticker-track{display:flex;width:max-content;animation:crown-marquee 32s linear infinite;color:var(--accent);font-family:var(--font-display);font-size:clamp(32px,5vw,70px);font-weight:800;line-height:1;letter-spacing:.035em;}
+.crown-ticker-track span{white-space:pre;padding-right:28px;}
+@keyframes crown-marquee{to{transform:translateX(-50%)}}
+.crown-ticker:hover .crown-ticker-track,.crown-ticker:focus-within .crown-ticker-track,.crown-ticker.is-paused .crown-ticker-track{animation-play-state:paused;}
+.crown-ticker-toggle{margin:0 12px;background:var(--surface);color:var(--text);border:1px solid var(--line);width:40px;height:40px;cursor:pointer;flex:none;}
+.crown-planner-promo{margin-top:20px;border-top:1px solid #ffffff45;padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;}
+.crown-planner-promo h3{color:#fff;font-size:clamp(19px,2.3vw,30px);line-height:1.1;margin:0;flex:1 1 250px;}
+.crown-planner-float{position:fixed;right:20px;bottom:24px;z-index:90;display:flex;align-items:center;gap:16px;max-width:min(350px,calc(100vw - 32px));padding:15px 20px;background:var(--accent-strong);color:var(--accent-foreground);font-size:clamp(17px,2vw,23px);font-weight:700;line-height:1.1;text-decoration:none;box-shadow:0 10px 35px #0006;transition:opacity .25s,visibility .25s;animation:crown-float-in .55s ease-out both;}
+.crown-planner-float.is-away{opacity:0;visibility:hidden;pointer-events:none;}
+.crown-float-arrow{font-size:35px;animation:crown-arrow 1.4s ease-in-out infinite;}
+@keyframes crown-arrow{50%{transform:translateY(5px)}}@keyframes crown-float-in{from{opacity:0;translate:0 15px}to{opacity:1;translate:0 0}}
+.crown-routine{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:10px;}
+.crown-routine select{background:var(--surface);color:var(--text);border:1px solid var(--line);padding:10px;font:inherit;}
+.crown-routine button:disabled{opacity:.45;cursor:not-allowed;}
+.crown-routine ol{padding-left:22px;line-height:1.5;}.crown-routine h5{font-size:22px;margin:10px 0;}
+.anatomy-muscle{transition:fill .2s,fill-opacity .2s,stroke .2s;}
+.crown-expandable{cursor:pointer;transition:translate .25s ease,scale .25s ease,box-shadow .25s,border-color .25s;}
+@media(hover:hover){.crown-expandable:hover{translate:0 -5px;scale:1.012;box-shadow:0 16px 35px #0004;border-color:var(--accent);}}
+.crown-expand-button{display:block;margin-top:15px;padding:6px 0;border:0;background:none;color:var(--accent);font:inherit;font-weight:700;letter-spacing:.08em;cursor:pointer;}
+.crown-reading-dialog{position:fixed;inset:0;margin:auto;width:min(850px,calc(100% - 32px));max-height:85dvh;overflow:auto;padding:clamp(18px,4vw,42px);background:var(--surface);color:var(--text);border:1px solid var(--accent);box-shadow:0 24px 80px #0008;}
+.crown-reading-dialog::backdrop{background:#000a;backdrop-filter:blur(5px);}
+.crown-reading-close{position:sticky;top:0;float:right;z-index:2;width:42px;height:42px;background:var(--surface);color:var(--text);border:1px solid var(--line);font-size:30px;cursor:pointer;}
+.crown-reading-content{clear:both;font-size:clamp(18px,2vw,24px);line-height:1.5;}
+.crown-reading-content :is(.zine-card,.polaroid-quote-card,.machine-copy,.crown-equipment-card){width:100%;max-width:none;min-height:0;position:static;transform:none;opacity:1;rotate:0;translate:none;scale:1;margin:0;box-shadow:none;}
+.crown-reading-content p{font-size:inherit;line-height:1.55;}.crown-reading-content img{max-width:100%;height:auto;}
+.crown-equipment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px;}
+.crown-equipment-card{border:1px solid var(--line);background:var(--surface);min-width:0;overflow:hidden;}
+.crown-equipment-photo{aspect-ratio:4/5;position:relative;display:grid;place-items:center;overflow:hidden;background:var(--ink);color:var(--muted);}
+.crown-equipment-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--ink);transition:transform .35s ease;}
+@media(hover:hover){.crown-equipment-card:hover img{transform:scale(1.07);}}
+.crown-equipment-body{padding:18px;}.crown-equipment-card>.crown-expand-button{margin:0 18px 18px;}
+.crown-equipment-filters{display:flex;flex-wrap:wrap;gap:8px;}.crown-filter{font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--line);padding:8px 14px;cursor:pointer;}.crown-filter[aria-pressed=true]{background:var(--accent-strong);color:var(--accent-foreground);}
+.crown-reading-content .crown-equipment-card{display:grid;grid-template-columns:1fr 1fr;align-items:center;}
+@media(max-width:800px){.crown-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.hero-section .row{min-height:0;}.crown-planner-float{right:12px;bottom:12px;}}
+@media(max-width:480px){.crown-equipment-grid,.crown-reading-content .crown-equipment-card{grid-template-columns:1fr;}}
+@media(prefers-reduced-motion:reduce){.crown-ticker-track,.crown-float-arrow,.crown-planner-float{animation:none;}.crown-ticker-track{width:auto;}.crown-ticker-track span{white-space:normal;}.crown-ticker-track span+span,.crown-ticker-toggle{display:none;}.crown-expandable,.crown-equipment-photo img{transition:none;}.crown-expandable:hover{translate:none;scale:1;}}
+.crown-planner-float{z-index:1030;bottom:90px;animation-name:crown-float-slide;}
+@keyframes crown-float-slide{from{translate:0 15px}to{translate:0 0}}
+@media(max-width:800px){.crown-planner-float{bottom:16px;}}
+@media(prefers-reduced-motion:reduce){.crown-planner-float{animation:none;}}

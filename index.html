@@ -147,7 +147,7 @@
             <div class="hero-spotlight" aria-hidden="true"></div>
             <div class="container">
                 <div class="row align-items-center g-5">
-                    <div class="col-lg-7">
+                    <div class="col-lg-7 crown-hero-copy">
                         <span class="badge-tag accent-badge">CROWN GYM · OMEGA CITY, KHARAR</span>
                         <h1 class="main-title">
                             TRAIN WITH PURPOSE.<br><span class="text-highlight">BELONG FROM DAY ONE.</span>
@@ -159,46 +159,18 @@
                             <a href="./what-we-do.html" class="btn-cta btn-yellow">EXPLORE THE GYM</a>
                             <a href="./start-with-us.html#book-trial" class="btn-cta btn-yellow">JOIN NOW</a>
                         </div>
-                        <p class="hero-asset-note">LOCAL TIME · SUGGESTED TRAINING PERIODS</p>
+                        
                     </div>
 
-                    <div class="col-lg-5">
-                        <section class="day-clock-panel" id="day-clock-panel" aria-label="24-hour local clock and suggested training periods">
-                            <div class="day-clock-heading">
-                                <span class="clock-kicker">CROWN GYM · YOUR TIME, YOUR RHYTHM</span>
-                                <time id="local-clock-time">--:--:--</time>
-                            </div>
-                            <div class="day-clock-frame">
-                                <svg class="day-clock" id="day-clock" viewBox="0 0 360 360" role="img" aria-labelledby="clock-title clock-description">
-                                    <title id="clock-title">24-hour local clock</title>
-                                    <desc id="clock-description">The hands show local time. Choose a suggested training period to highlight its section of the clock.</desc>
-                                    <circle class="clock-face" cx="180" cy="180" r="151"></circle>
-                                    <g class="clock-period-arcs" aria-hidden="true">
-                                        <path class="clock-period-arc" data-clock-segment="early"></path>
-                                        <path class="clock-period-arc" data-clock-segment="day"></path>
-                                        <path class="clock-period-arc" data-clock-segment="night"></path>
-                                    </g>
-                                    <g id="clock-ticks" aria-hidden="true"></g>
-                                    <g id="clock-numbers" aria-hidden="true"></g>
-                                    <line class="clock-minute-hand" id="clock-minute-hand" x1="180" y1="180" x2="180" y2="64"></line>
-                                    <line class="clock-hour-hand" id="clock-hour-hand" x1="180" y1="180" x2="180" y2="93"></line>
-                                    <line class="clock-second-hand" id="clock-second-hand" x1="180" y1="180" x2="180" y2="52"></line>
-                                    <circle class="clock-center" cx="180" cy="180" r="5"></circle>
-                                </svg>
-                            </div>
-                            <div class="training-period-controls" role="group" aria-label="Choose a suggested training period">
-                                <button type="button" class="training-period-button" data-period="early" aria-pressed="false">EARLY RISERS</button>
-                                <button type="button" class="training-period-button" data-period="day" aria-pressed="false">DAY BREAKERS</button>
-                                <button type="button" class="training-period-button" data-period="night" aria-pressed="false">NIGHT OWLS</button>
-                            </div>
-                            <p class="period-message" id="period-message" role="status" aria-live="polite">Choose a suggested rhythm to see a note for your day.</p>
-                            <p class="clock-disclaimer">Suggested training periods only — not class times or facility hours.</p>
-                        </section>
-                    </div>
+
                 </div>
             </div>
         </section>
 
+        <section class="crown-ticker" aria-label="Strength, discipline, consistency, community, endurance, performance">
+            <div class="crown-ticker-window"><div class="crown-ticker-track" aria-hidden="true"><span>STRENGTH ✦ DISCIPLINE ✦ CONSISTENCY ✦ COMMUNITY ✦ ENDURANCE ✦ PERFORMANCE ✦ </span><span>STRENGTH ✦ DISCIPLINE ✦ CONSISTENCY ✦ COMMUNITY ✦ ENDURANCE ✦ PERFORMANCE ✦ </span></div></div>
+            <button type="button" class="crown-ticker-toggle" aria-pressed="false" aria-label="Pause typography ticker">Ⅱ</button>
+        </section>
         <!-- Animated statistics -->
         <section class="crown-stats" id="crown-stats" data-crown-stats aria-labelledby="crown-stats-heading">
             <div class="container">
@@ -232,6 +204,37 @@
             </div>
         </section>
 
+        <section class="content-section crown-clock-section" aria-labelledby="crown-clock-heading"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-7"><span class="badge-tag accent-badge">LOCAL TIME · SUGGESTED TRAINING PERIODS</span><h2 class="section-heading" id="crown-clock-heading">YOUR TIME.<br><span class="text-highlight">YOUR RHYTHM.</span></h2><p class="lead-copy">Find a training rhythm that fits your day.</p></div><div class="col-lg-5">                        <section class="day-clock-panel" id="day-clock-panel" aria-label="24-hour local clock and suggested training periods">
+                            <div class="day-clock-heading">
+                                <span class="clock-kicker">CROWN GYM · YOUR TIME, YOUR RHYTHM</span>
+                                <time id="local-clock-time">--:--:--</time>
+                            </div>
+                            <div class="day-clock-frame">
+                                <svg class="day-clock" id="day-clock" viewBox="0 0 360 360" role="img" aria-labelledby="clock-title clock-description">
+                                    <title id="clock-title">24-hour local clock</title>
+                                    <desc id="clock-description">The hands show local time. Choose a suggested training period to highlight its section of the clock.</desc>
+                                    <circle class="clock-face" cx="180" cy="180" r="151"></circle>
+                                    <g class="clock-period-arcs" aria-hidden="true">
+                                        <path class="clock-period-arc" data-clock-segment="early"></path>
+                                        <path class="clock-period-arc" data-clock-segment="day"></path>
+                                        <path class="clock-period-arc" data-clock-segment="night"></path>
+                                    </g>
+                                    <g id="clock-ticks" aria-hidden="true"></g>
+                                    <g id="clock-numbers" aria-hidden="true"></g>
+                                    <line class="clock-minute-hand" id="clock-minute-hand" x1="180" y1="180" x2="180" y2="64"></line>
+                                    <line class="clock-hour-hand" id="clock-hour-hand" x1="180" y1="180" x2="180" y2="93"></line>
+                                    <line class="clock-second-hand" id="clock-second-hand" x1="180" y1="180" x2="180" y2="52"></line>
+                                    <circle class="clock-center" cx="180" cy="180" r="5"></circle>
+                                </svg>
+                            </div>
+                            <div class="training-period-controls" role="group" aria-label="Choose a suggested training period">
+                                <button type="button" class="training-period-button" data-period="early" aria-pressed="false">EARLY RISERS</button>
+                                <button type="button" class="training-period-button" data-period="day" aria-pressed="false">DAY BREAKERS</button>
+                                <button type="button" class="training-period-button" data-period="night" aria-pressed="false">NIGHT OWLS</button>
+                            </div>
+                            <p class="period-message" id="period-message" role="status" aria-live="polite">Choose a suggested rhythm to see a note for your day.</p>
+                            <p class="clock-disclaimer">Suggested training periods only — not class times or facility hours.</p>
+                        </section></div></div></div></section>
         <!-- Motivational Strip -->
         <section class="quote-banner home-quote-banner">
             <img class="home-quote-backdrop" src="./assets/images/optimized/weights-gym.jpg" alt="" aria-hidden="true" width="2400" height="1600" loading="lazy" decoding="async" fetchpriority="low">
@@ -244,6 +247,7 @@
                         <p class="quote-text">
                             "The hardest lift is walking through the front door. Start with one session, then build your own rhythm one workout at a time."
                         </p>
+                        <div class="crown-planner-promo"><h3>GET FREE EXERCISE ROUTINE WITH OUR MUSCLE/EXERCISE PLANNER</h3><a class="btn-cta btn-yellow" href="./what-we-do.html#exercise-planner">GET MY FREE ROUTINE ↗</a></div>
                     </div>
                 </div>
             </div>
@@ -414,5 +418,6 @@
     </main>
 
     <script type="module" src="./script.js"></script>
+    <script type="module" src="./crown-interactions.js"></script>
 </body>
 </html>
