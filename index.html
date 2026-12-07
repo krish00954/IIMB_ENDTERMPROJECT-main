@@ -9,8 +9,105 @@
     <link rel="icon" href="./assets/images/optimized/logo-gym.png" type="image/png">
     <link rel="preload" as="image" href="./assets/images/optimized/hero-gym.jpg" fetchpriority="high">
     <link rel="stylesheet" href="./style.css">
+    <script>
+        /* Intro loader gate: runs before first paint. Shows the loading screen once per
+           browser-tab session. If anything here fails, the site simply shows normally. */
+        (function () {
+            var root = document.documentElement;
+            try {
+                var savedTheme = localStorage.getItem("crown-gym-theme");
+                if (savedTheme === "light" || savedTheme === "dark") root.dataset.theme = savedTheme;
+            } catch (error) { /* storage unavailable: use the default theme */ }
+            try {
+                if (!window.sessionStorage.getItem("crownGymIntroSeen")) {
+                    window.sessionStorage.setItem("crownGymIntroSeen", "1");
+                    root.classList.add("crown-loader-active");
+                    // Last-resort failsafe in case the site script never loads.
+                    window.setTimeout(function () {
+                        root.classList.remove("crown-loader-active", "crown-loader-leaving");
+                    }, 6000);
+                }
+            } catch (error) { /* sessionStorage unavailable: skip the intro */ }
+        })();
+    </script>
 </head>
 <body class="dark-theme">
+<!-- Intro loading screen (home page only, once per tab session) -->
+<div class="crown-loader" id="crown-loader" role="status" aria-label="Loading Crown Gym">
+    <div class="crown-loader__inner">
+        <img class="crown-loader__logo" src="./assets/images/optimized/logo-gym.png" alt="Crown Gym" width="480" height="325" decoding="async">
+
+        <svg class="crown-loader__athlete" viewBox="0 0 120 150" width="106" height="132" aria-hidden="true" focusable="false">
+            <ellipse class="crown-loader__shadow" cx="60" cy="144" rx="30" ry="2.4"></ellipse>
+
+            <!-- Legs: skin shins, trainers, leggings (drawn over the midriff) -->
+            <g class="crown-loader__legs">
+                <path class="crown-loader__skin-line" d="M50.3 118 V135" stroke-width="6.4"></path>
+                <path class="crown-loader__skin-line" d="M69.7 118 V135" stroke-width="6.4"></path>
+                <rect class="crown-loader__shoe" x="42.8" y="133" width="15" height="8.5" rx="3.6"></rect>
+                <rect class="crown-loader__shoe" x="62.2" y="133" width="15" height="8.5" rx="3.6"></rect>
+                <path class="crown-loader__sole" d="M44.2 139.2 H57.4"></path>
+                <path class="crown-loader__sole" d="M62.6 139.2 H75.8"></path>
+                <path class="crown-loader__skin" d="M48.2 56 H71.8 L72.4 77 Q60 80 47.6 77 Z"></path>
+                <path class="crown-loader__leggings" d="M47.5 75 Q60 78 72.5 75 L74 94 L75.5 122 L64 122 L60 98 L56 122 L44.5 122 L46 94 Z"></path>
+                <path class="crown-loader__leggings-stripe" d="M47.2 84 L45.9 119"></path>
+                <path class="crown-loader__leggings-stripe" d="M72.8 84 L74.1 119"></path>
+            </g>
+
+            <!-- Torso: neck, then the sports top -->
+            <g class="crown-loader__torso">
+                <rect class="crown-loader__skin" x="56" y="33" width="8" height="15" rx="3"></rect>
+                <path class="crown-loader__top" d="M46 50 Q46 46.5 50 46 L55.5 45 Q60 50 64.5 45 L70 46 Q74 46.5 74 50 L72.6 68 Q60 71 47.4 68 Z"></path>
+            </g>
+
+            <!-- Left arm: upper arm is fixed to the shoulder; the forearm pivots at the elbow (41, 72) -->
+            <g class="crown-loader__arm">
+                <path class="crown-loader__skin-line" d="M44 50 L41 72" stroke-width="8.2"></path>
+                <circle class="crown-loader__skin" cx="44" cy="50.5" r="4.6"></circle>
+                <circle class="crown-loader__skin" cx="41" cy="72" r="3.9"></circle>
+                <g class="crown-loader__forearm crown-loader__forearm--left">
+                    <path class="crown-loader__skin-line" d="M41 72 L41 93" stroke-width="7"></path>
+                    <rect class="crown-loader__dumbbell-handle" x="33" y="95.2" width="16" height="3.6" rx="1.4"></rect>
+                    <rect class="crown-loader__dumbbell-plate" x="30.2" y="90.5" width="4.4" height="13" rx="1.6"></rect>
+                    <rect class="crown-loader__dumbbell-plate" x="47.4" y="90.5" width="4.4" height="13" rx="1.6"></rect>
+                    <circle class="crown-loader__skin" cx="41" cy="97" r="4.4"></circle>
+                </g>
+            </g>
+
+            <!-- Right arm: mirrored, elbow pivot at (79, 72) -->
+            <g class="crown-loader__arm">
+                <path class="crown-loader__skin-line" d="M76 50 L79 72" stroke-width="8.2"></path>
+                <circle class="crown-loader__skin" cx="76" cy="50.5" r="4.6"></circle>
+                <circle class="crown-loader__skin" cx="79" cy="72" r="3.9"></circle>
+                <g class="crown-loader__forearm crown-loader__forearm--right">
+                    <path class="crown-loader__skin-line" d="M79 72 L79 93" stroke-width="7"></path>
+                    <rect class="crown-loader__dumbbell-handle" x="71" y="95.2" width="16" height="3.6" rx="1.4"></rect>
+                    <rect class="crown-loader__dumbbell-plate" x="68.2" y="90.5" width="4.4" height="13" rx="1.6"></rect>
+                    <rect class="crown-loader__dumbbell-plate" x="85.4" y="90.5" width="4.4" height="13" rx="1.6"></rect>
+                    <circle class="crown-loader__skin" cx="79" cy="97" r="4.4"></circle>
+                </g>
+            </g>
+
+            <!-- Head: ponytail (behind), face, hair, hair tie -->
+            <g class="crown-loader__head">
+                <g class="crown-loader__ponytail">
+                    <path class="crown-loader__hair" d="M66.5 15.5 C76 11 85 17 84 28 C83.5 33 82 36.5 80 39.5 C79.5 33 76.5 27 69 23 Z"></path>
+                </g>
+                <circle class="crown-loader__skin" cx="60" cy="25" r="11.5"></circle>
+                <path class="crown-loader__hair" d="M48.4 25.5 C46.6 14.5 53.5 11 60 11 C67.5 11 73.6 15.2 71.6 25.5 C69.6 20 65.4 17.6 60 17.8 C54.6 17.6 50.4 20 48.4 25.5 Z"></path>
+                <ellipse class="crown-loader__tie" cx="67.2" cy="15.6" rx="2.1" ry="3.1" transform="rotate(-25 67.2 15.6)"></ellipse>
+                <circle class="crown-loader__eye" cx="55.6" cy="26.4" r="1.15"></circle>
+                <circle class="crown-loader__eye" cx="64.4" cy="26.4" r="1.15"></circle>
+                <circle class="crown-loader__blush" cx="52.6" cy="29.8" r="1.9"></circle>
+                <circle class="crown-loader__blush" cx="67.4" cy="29.8" r="1.9"></circle>
+                <path class="crown-loader__smile" d="M56.6 31 Q60 33.6 63.4 31"></path>
+            </g>
+        </svg>
+
+        <div class="crown-loader__text">PREPARING YOUR EXPERIENCE</div>
+        <div class="crown-loader__bar" aria-hidden="true"><span class="crown-loader__bar-fill"></span></div>
+    </div>
+</div>
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <!-- Shared responsive navigation -->
@@ -99,6 +196,39 @@
                         </section>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Animated statistics -->
+        <section class="crown-stats" id="crown-stats" data-crown-stats aria-labelledby="crown-stats-heading">
+            <div class="container">
+                <div class="crown-stats__header">
+                    <h2 class="crown-stats__heading" id="crown-stats-heading">BUILT ON DISCIPLINE.<br><span class="text-highlight">POWERED BY COMMUNITY.</span></h2>
+                </div>
+
+                <ul class="crown-stats__list">
+                    <li class="crown-stat" style="--crown-stat-index: 0;">
+                        <div class="crown-stat__value">
+                            <span class="crown-stat__sr">8+</span>
+                            <span class="crown-stat__figure" aria-hidden="true"><span class="crown-stat__number" data-crown-count-to="8">8</span><span class="crown-stat__plus">+</span></span>
+                        </div>
+                        <div class="crown-stat__label">Years of Making the Community Fit</div>
+                    </li>
+                    <li class="crown-stat" style="--crown-stat-index: 1;">
+                        <div class="crown-stat__value">
+                            <span class="crown-stat__sr">45+</span>
+                            <span class="crown-stat__figure" aria-hidden="true"><span class="crown-stat__number" data-crown-count-to="45">45</span><span class="crown-stat__plus">+</span></span>
+                        </div>
+                        <div class="crown-stat__label">Pieces of Gym Equipment</div>
+                    </li>
+                    <li class="crown-stat" style="--crown-stat-index: 2;">
+                        <div class="crown-stat__value">
+                            <span class="crown-stat__sr">500+</span>
+                            <span class="crown-stat__figure" aria-hidden="true"><span class="crown-stat__number" data-crown-count-to="500">500</span><span class="crown-stat__plus">+</span></span>
+                        </div>
+                        <div class="crown-stat__label">Members</div>
+                    </li>
+                </ul>
             </div>
         </section>
 

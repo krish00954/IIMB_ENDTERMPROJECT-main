@@ -2784,3 +2784,345 @@ p {
     text-decoration: underline;
     text-underline-offset: 5px;
 }
+
+
+/* ==========================================================================
+   HOME PAGE - ANIMATED STATISTICS (.crown-stats)
+   Scoped class names only. Colours come from the existing theme variables.
+   ========================================================================== */
+
+.crown-stats {
+    position: relative;
+    padding: clamp(64px, 9vw, 120px) 0;
+    background: var(--ink);
+}
+
+.crown-stats__header {
+    margin-bottom: clamp(40px, 6vw, 80px);
+}
+
+.crown-stats__heading {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3.8vw, 52px);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.04;
+}
+
+.crown-stats__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(32px, 5vw, 72px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.crown-stat {
+    position: relative;
+    min-width: 0;
+    padding-top: clamp(22px, 2.4vw, 32px);
+    border-top: 1px solid var(--line);
+}
+
+.crown-stat::before {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 56px;
+    height: 3px;
+    background: var(--accent);
+    content: "";
+    transform-origin: left center;
+}
+
+.crown-stat__value {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(72px, 10.5vw, 152px);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: .92;
+}
+
+.crown-stat__figure {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+}
+
+.crown-stat__number {
+    position: relative;
+    display: inline-block;
+    text-align: right;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Invisible copy of the final value reserves its exact width, so the "+" never moves while counting. */
+.crown-stat__number::after {
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    content: attr(data-crown-count-to);
+}
+
+.crown-stat__plus {
+    color: var(--accent);
+}
+
+.crown-stat__label {
+    max-width: 24ch;
+    margin: clamp(14px, 1.8vw, 22px) 0 0;
+    color: var(--lead-copy);
+    font-family: var(--font-body);
+    font-size: clamp(16px, 1.45vw, 20px);
+    font-weight: 400;
+    letter-spacing: .14em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+/* Text for assistive technology: the final value, never the changing number. */
+.crown-stat__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Entrance animation: only applied once JavaScript has armed the section. */
+.crown-stats--armed .crown-stats__header,
+.crown-stats--armed .crown-stat {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
+}
+
+.crown-stats--armed .crown-stat {
+    transition-delay: calc(var(--crown-stat-index, 0) * 110ms + 150ms);
+}
+
+.crown-stats--armed .crown-stat::before {
+    transform: scaleX(0);
+    transition: transform .9s var(--ease-out);
+    transition-delay: calc(var(--crown-stat-index, 0) * 110ms + 450ms);
+}
+
+.crown-stats--armed.is-in .crown-stats__header,
+.crown-stats--armed.is-in .crown-stat {
+    opacity: 1;
+    transform: none;
+}
+
+.crown-stats--armed.is-in .crown-stat::before {
+    transform: scaleX(1);
+}
+
+@media (max-width: 767px) {
+    .crown-stats__list {
+        gap: 28px;
+    }
+
+    .crown-stat__value {
+        font-size: clamp(76px, 22vw, 112px);
+    }
+}
+
+@media (max-width: 639px) {
+    .crown-stats__list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .crown-stats--armed .crown-stats__header,
+    .crown-stats--armed .crown-stat,
+    .crown-stats--armed .crown-stat::before {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* ==========================================================================
+   HOME PAGE - INTRO LOADING SCREEN (.crown-loader)
+   Hidden unless <html> has .crown-loader-active (set by the inline script in
+   index.html). Without that class - or without JavaScript - it never shows.
+   ========================================================================== */
+
+.crown-loader {
+    --crown-loader-skin: #ebbb98;
+    --crown-loader-hair: #8a5530;
+    --crown-loader-leggings: #25282d;
+    --crown-loader-metal: #d6d5ce;
+    --crown-loader-outline: #17140b;
+    display: none;
+}
+
+.crown-loader-active,
+.crown-loader-active body {
+    overflow: hidden;
+}
+
+.crown-loader-active .crown-loader {
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse at 50% 44%, var(--hero-glow), transparent 56%),
+        var(--ink);
+    opacity: 1;
+    transition: opacity .5s ease;
+    animation: crown-loader-failsafe .4s ease 6.5s forwards;
+}
+
+.crown-loader-leaving .crown-loader {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.crown-loader__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+    animation: crown-loader-rise .6s var(--ease-out) both;
+}
+
+.crown-loader__logo {
+    width: 92px;
+    height: auto;
+}
+
+.crown-loader__athlete {
+    display: block;
+    width: 106px;
+    height: 132px;
+    overflow: visible;
+}
+
+.crown-loader__text {
+    color: var(--lead-copy);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .34em;
+    line-height: 1.4;
+    padding-left: .34em; /* balances the trailing letter-spacing so the text is truly centred */
+}
+
+.crown-loader__bar {
+    position: relative;
+    width: min(220px, 56vw);
+    height: 2px;
+    overflow: hidden;
+    background: var(--line);
+}
+
+.crown-loader__bar-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 38%;
+    background: var(--accent-strong);
+    animation: crown-loader-bar 1.4s cubic-bezier(.45, .05, .35, 1) infinite;
+}
+
+/* Character colours */
+.crown-loader__skin { fill: var(--crown-loader-skin); }
+.crown-loader__skin-line { fill: none; stroke: var(--crown-loader-skin); stroke-linecap: round; }
+.crown-loader__hair { fill: var(--crown-loader-hair); }
+.crown-loader__tie { fill: var(--accent-strong); }
+.crown-loader__top { fill: var(--accent-strong); }
+.crown-loader__leggings { fill: var(--crown-loader-leggings); stroke: var(--silver); stroke-opacity: .38; stroke-width: .8; stroke-linejoin: round; }
+.crown-loader__leggings-stripe { fill: none; stroke: var(--accent-strong); stroke-linecap: round; stroke-width: 1.2; }
+.crown-loader__shoe { fill: #f5f4ef; stroke: var(--crown-loader-outline); stroke-opacity: .55; stroke-width: .8; }
+.crown-loader__sole { fill: none; stroke: var(--accent-strong); stroke-linecap: round; stroke-width: 1.4; }
+.crown-loader__eye { fill: #2a1d16; }
+.crown-loader__blush { fill: #e0795f; opacity: .35; }
+.crown-loader__smile { fill: none; stroke: #2a1d16; stroke-linecap: round; stroke-width: 1.1; }
+.crown-loader__shadow { fill: var(--text); opacity: .12; }
+.crown-loader__dumbbell-plate { fill: var(--crown-loader-metal); stroke: var(--crown-loader-outline); stroke-width: .9; }
+.crown-loader__dumbbell-handle { fill: #8d8e8a; stroke: var(--crown-loader-outline); stroke-width: .7; }
+
+/* Bicep curl: each forearm rotates about its own elbow. One cycle = 1.8s. */
+.crown-loader__forearm {
+    transform-box: view-box;
+    will-change: transform;
+}
+
+.crown-loader__forearm--left {
+    transform-origin: 41px 72px;
+    animation: crown-loader-curl-left 1.8s infinite;
+}
+
+.crown-loader__forearm--right {
+    transform-origin: 79px 72px;
+    animation: crown-loader-curl-right 1.8s infinite;
+}
+
+.crown-loader__ponytail {
+    transform-box: view-box;
+    transform-origin: 67.2px 15.6px;
+    animation: crown-loader-ponytail 1.8s ease-in-out infinite;
+}
+
+@keyframes crown-loader-curl-left {
+    0%, 6%   { transform: rotate(5deg);   animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+    44%, 58% { transform: rotate(148deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+    100%     { transform: rotate(5deg); }
+}
+
+@keyframes crown-loader-curl-right {
+    0%, 6%   { transform: rotate(-5deg);   animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+    44%, 58% { transform: rotate(-148deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+    100%     { transform: rotate(-5deg); }
+}
+
+@keyframes crown-loader-ponytail {
+    0%, 100% { transform: rotate(-1.5deg); }
+    44%, 58% { transform: rotate(4deg); }
+}
+
+@keyframes crown-loader-bar {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(263%); }
+}
+
+@keyframes crown-loader-rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Pure-CSS failsafe: even if every script fails, the overlay clears itself. */
+@keyframes crown-loader-failsafe {
+    to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+@media (max-height: 460px) {
+    .crown-loader__inner { gap: 12px; }
+    .crown-loader__logo { width: 60px; }
+    .crown-loader__athlete { width: 80px; height: 100px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .crown-loader__inner { animation: none; }
+
+    /* Static, mid-curl pose and a static bar. */
+    .crown-loader__forearm--left { animation: none; transform: rotate(72deg); }
+    .crown-loader__forearm--right { animation: none; transform: rotate(-72deg); }
+    .crown-loader__ponytail { animation: none; }
+    .crown-loader__bar-fill { width: 100%; opacity: .6; animation: none; }
+}

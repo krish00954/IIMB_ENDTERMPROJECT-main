@@ -1,3 +1,6 @@
+import { initCrownLoader } from "./loading-screen.js";
+import { initCrownStats } from "./stats-counter.js";
+
 const savedTheme = localStorage.getItem("crown-gym-theme");
 if (savedTheme === "light" || savedTheme === "dark") {
     document.documentElement.dataset.theme = savedTheme;
@@ -8,6 +11,8 @@ if (savedTheme === "light" || savedTheme === "dark") {
    ========================================================================== */
 
 function initializePage() {
+    initCrownLoader();
+    initCrownStats();
     initDayClock();
     initHeroSpotlight();
     initMachineStories();
