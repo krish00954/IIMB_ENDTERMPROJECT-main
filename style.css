@@ -3180,3 +3180,18 @@ p {
 .crown-reading-dialog .crown-equipment-photo{aspect-ratio: 4/3;}
 .crown-equipment-detail{display:none;}
 .crown-reading-dialog .crown-equipment-detail{display:block;width:100%;height:auto;margin-top:12px;}
+
+/* Fail-open scroll reveals: content remains readable even before observer activation. */
+.reveal:not(.is-visible), .machine-story.has-reveal:not(.is-visible) .machine-copy {
+    opacity: 1;
+    transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .reveal.is-visible, .machine-story.has-reveal.is-visible .machine-copy {
+        animation: crown-safe-reveal .65s ease-out both;
+    }
+}
+@keyframes crown-safe-reveal {
+    from { opacity: .65; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
+}

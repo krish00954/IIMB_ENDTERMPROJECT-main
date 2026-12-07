@@ -68,7 +68,7 @@ function initializePage() {
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0 });
         revealTargets.forEach(function (target) {
             target.classList.add("reveal");
             revealObserver.observe(target);
@@ -383,7 +383,7 @@ function initMachineStories() {
                 entry.target.classList.add("is-visible");
                 observer.unobserve(entry.target);
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0 });
         panels.forEach(function (panel) {
             revealObserver.observe(panel);
         });
