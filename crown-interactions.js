@@ -17,10 +17,10 @@ function renderEquipment(category='All equipment') {
   for(const item of equipmentInventory.filter(i=>category==='All equipment'||i.category===category)) {
     const card=element('article','crown-equipment-card crown-expandable');
     const photo=element('div','crown-equipment-photo');
-    const placeholder=element('span','', 'PHOTO TO BE PROVIDED'); photo.append(placeholder);
-    if(item.image){const img=element('img'); img.src=item.image; img.alt=item.name; img.loading='lazy'; img.addEventListener('error',()=>img.remove()); photo.append(img);}
+    
+    if(item.image){const img=element('img'); img.src=item.image; img.alt=item.name; img.loading='lazy'; img.addEventListener('error',()=>{photo.remove();card.classList.add('crown-text-only');}); photo.append(img);}
     const body=element('div','crown-equipment-body'); body.append(element('span','badge-tag',item.category),element('h3','card-heading',item.name),element('p','',item.description),element('p','',item.muscles?.map(m=>m.replaceAll('-', ' ')).join(' · ')));
-    card.append(photo,body); if(item.detailImage){const detail=element('img','crown-equipment-detail');detail.src=item.detailImage;detail.alt=item.name+' training demonstration';detail.loading='lazy';card.append(detail);} grid.append(card); prepareCard(card);
+    if(item.image) card.append(photo); else card.classList.add('crown-text-only'); card.append(body); if(item.detailImage){const detail=element('img','crown-equipment-detail');detail.src=item.detailImage;detail.alt=item.name+' training demonstration';detail.loading='lazy';card.append(detail);} grid.append(card); prepareCard(card);
   }
 }
 if(grid && equipmentInventory.length){document.querySelector('#equipment-empty').hidden=true; for(const category of ['All equipment',...new Set(equipmentInventory.map(i=>i.category).filter(Boolean))]){const b=element('button','crown-filter',category); b.type='button'; b.setAttribute('aria-pressed',String(category==='All equipment')); b.onclick=()=>{filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderEquipment(category);};filters.append(b);} }

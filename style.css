@@ -3195,3 +3195,12 @@ p {
     from { opacity: .65; translate: 0 12px; }
     to { opacity: 1; translate: 0 0; }
 }
+
+.crown-reading-content .crown-equipment-card.crown-text-only{display:block;}
+
+/* Membership pricing */
+.crown-price-card { height: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+.crown-price-card .btn-cta { margin-top: auto; }
+.crown-price-card .crown-price { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; line-height: 1.1; margin: .5rem 0; }
+.crown-price-saving { font-weight: 700; }
+.crown-price-featured { border: 2px solid #f5d547; }
