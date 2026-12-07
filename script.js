@@ -79,7 +79,7 @@ function initializePage() {
         });
     }
 
-    // Replace missing local photography with a clear, styled placeholder instead of a broken image icon.
+    // Hide unavailable photography.
     document.querySelectorAll(".floating-photo-card img, .equipment-image").forEach(function (image) {
         image.addEventListener("error", function () {
             image.hidden = true;
