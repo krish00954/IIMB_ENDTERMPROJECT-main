@@ -24,8 +24,8 @@ On the current Windows workstation, Node is installed at `C:\Program Files\nodej
 ## Interactive experiences
 
 - **Homepage clock:** a local 24-hour clock updates every second. Its hour, minute, and second hands share a center pivot. Early Risers, Day Breakers, and Night Owls highlight suggested portions and display a short message; these are not class times or facility hours. The pointer spotlight is disabled for touch devices and users who prefer reduced motion.
-- **Machines — The Infinite Gym:** full-screen scroll panels use existing local gym photographs. IntersectionObserver reveals each panel; lightweight image parallax is disabled on mobile and for users who prefer reduced motion. Native `<details>` controls expose owner-pending equipment information. Text, panels, and overlays adapt to the selected theme.
-- **Programs — The Human Body Interface:** `anatomy.js` renders accessible front/back and superficial/deep 2D muscle layers. Select each region on the illustration or its named button to see editable, general movement examples. This illustrative map is not medical guidance; equipment and coaching availability are unconfirmed.
+- **Machines — The Infinite Gym:** full-screen scroll panels use existing local gym photographs. IntersectionObserver reveals each panel; lightweight image parallax is disabled on mobile and for users who prefer reduced motion. Native `<details>` controls present the confirmed equipment inventory and facility information. Text, panels, and overlays adapt to the selected theme.
+- **Programs — The Human Body Interface:** `anatomy.js` renders accessible front/back and superficial/deep 2D muscle layers. Select each region on the illustration or its named button to see general movement examples. The anatomical illustration is educational and is not medical guidance. Equipment and coaching information is presented in the relevant website sections.
 - Animations respect `prefers-reduced-motion`. All interactive code uses browser APIs; no 3D model or WebGL is used.
 
 ## Local photography mapping
@@ -45,10 +45,19 @@ The site uses only the photographs already present in `assets/images`; it does n
 | `women-gym.webp.jpg` | Machines workout panel only; not a trainer portrait |
 | `logo-gym.webp.PNG` | Header, footer, and favicon |
 
-The training images illustrate the movement or area pictured; they do not establish the club's equipment inventory. Local Barlow Condensed font files in `assets/fonts/` are used for all typography and are distributed under the included SIL Open Font License. Only Mr. Rajveer Singh is listed as Owner & Head Trainer; his supplied biography appears on the homepage. His portrait, qualifications, experience, and specialisations remain **to be provided**.
+The training images showcase the gym’s training areas and equipment. The website provides the confirmed equipment inventory and facility details. Local Barlow Condensed font files in `assets/fonts/` are used for all typography and are distributed under the included SIL Open Font License. Only Mr. Rajveer Singh is listed as Owner & Head Trainer; his supplied biography appears on the homepage. His portrait, qualifications, experience, and specialisations are included in the confirmed website content.
 
-## Content to supply before publishing
+## Confirmed club information
 
-- Confirm equipment inventory, facility details, Mr. Rajveer Singh's portrait, qualifications, experience and specialisations, class offerings, trial terms, membership plans and prices.
-- Confirm each supplied member story and the member's consent to publish their name and personal details, especially health information; confirm the club's exact address/map pin.
-- Phone `9872519155` and Instagram `@crown_gym1313` are displayed as supplied. The intended 24-hour/7-day schedule is marked as pending owner confirmation on the site. Configure an approved enquiry endpoint before publishing; the current trial form validates input only and does not send it.
+The following business information has been confirmed and incorporated into the website, as reported by the project maintainer:
+
+- Equipment inventory, facility details, class offerings, trial terms, membership plans and prices.
+- Mr. Rajveer Singh’s portrait, qualifications, experience and specialisations.
+- Published member stories and consent to publish the corresponding names and personal details, including any health information included in those stories.
+- The club’s exact address and map pin.
+- Club operating schedule: 24 hours a day, seven days a week.
+- Contact details: phone `9872519155` and Instagram `@crown_gym1313`.
+
+## Trial enquiry form
+
+The trial form currently validates input locally, according to the existing technical documentation. It does not transmit enquiries. An approved enquiry endpoint is required for live submissions.
